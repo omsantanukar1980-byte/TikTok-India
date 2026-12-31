@@ -1,0 +1,6 @@
+{
+  "name": "TikTok India",
+  "description": "Full-scale short-form video, photo carousel, LIVE streaming, creator analytics, ₹0 free Promote, and TikTok AI social platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

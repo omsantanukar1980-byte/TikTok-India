@@ -1,0 +1,363 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public creator or business profile directory document without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the creator." },
+        "username": { "type": "string", "description": "Unique lowercase handle (3-24 chars)." },
+        "displayName": { "type": "string", "description": "Creator or business display name." },
+        "bio": { "type": "string", "description": "Short biography." },
+        "avatarUrl": { "type": "string", "description": "Optional avatar image URL." },
+        "privacyMode": { "type": "string", "enum": ["public", "private"] },
+        "accountType": { "type": "string", "enum": ["creator", "business"] },
+        "businessCategory": { "type": "string" },
+        "businessWebsite": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "videosCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "displayName", "bio", "privacyMode", "followersCount", "followingCount", "videosCount", "createdAt", "updatedAt"]
+    },
+    "UsernameReservation": {
+      "title": "UsernameReservation",
+      "description": "Unique lowercase username reservation record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "createdAt"]
+    },
+    "PrivateUserAccount": {
+      "title": "PrivateUserAccount",
+      "description": "Owner-only user preferences, payout hook settings, and private PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "languageCode": { "type": "string", "enum": ["en", "hi", "or", "ar", "es"] },
+        "reducedMotion": { "type": "boolean" },
+        "payoutProvider": { "type": "string", "enum": ["none", "razorpay", "stripe"] },
+        "payoutHandle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "languageCode", "reducedMotion", "createdAt", "updatedAt"]
+    },
+    "VideoRecord": {
+      "title": "VideoRecord",
+      "description": "Short-form video or Photo Mode carousel post metadata, telemetry, and promote flags.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorDisplayName": { "type": "string" },
+        "authorAvatarUrl": { "type": "string" },
+        "authorAccountType": { "type": "string", "enum": ["creator", "business"] },
+        "caption": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "soundId": { "type": "string" },
+        "soundTitle": { "type": "string" },
+        "privacy": { "type": "string", "enum": ["public", "followers", "private"] },
+        "mediaType": { "type": "string", "enum": ["video", "photo_carousel"] },
+        "mediaSourceType": { "type": "string", "enum": ["firebase_storage", "external_https"] },
+        "storagePath": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "hlsUrl": { "type": "string" },
+        "photoUrls": { "type": "array" },
+        "thumbnailUrl": { "type": "string" },
+        "captionsVtt": { "type": "string" },
+        "duetSourceVideoId": { "type": "string" },
+        "stitchSourceVideoId": { "type": "string" },
+        "replyToCommentId": { "type": "string" },
+        "replyToCommentText": { "type": "string" },
+        "moderationStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "promotedFree": { "type": "boolean" },
+        "durationMs": { "type": "integer" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "savesCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "replaysCount": { "type": "integer" },
+        "totalWatchTimeMs": { "type": "integer" },
+        "completionSamples": { "type": "integer" },
+        "completionSumPct": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorUsername", "authorDisplayName", "caption", "hashtags", "soundTitle", "privacy", "mediaSourceType", "durationMs", "likesCount", "commentsCount", "savesCount", "viewsCount", "createdAt", "updatedAt"]
+    },
+    "SavedVideo": {
+      "title": "SavedVideo",
+      "description": "User bookmark or liked-video index entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "videoId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "caption": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "videoId", "authorId", "authorUsername", "caption", "createdAt"]
+    },
+    "SavedCollection": {
+      "title": "SavedCollection",
+      "description": "Named user collection folder for saved posts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "itemsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "itemsCount", "createdAt", "updatedAt"]
+    },
+    "VideoInteraction": {
+      "title": "VideoInteraction",
+      "description": "Unique per-user like or view marker on a video.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "videoId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "videoId", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Video comment or reply with creator pin support.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorDisplayName": { "type": "string" },
+        "authorAvatarUrl": { "type": "string" },
+        "text": { "type": "string" },
+        "parentCommentId": { "type": "string" },
+        "replyToUsername": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "likesCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "authorId", "authorUsername", "authorDisplayName", "text", "likesCount", "createdAt", "updatedAt"]
+    },
+    "CommentLike": {
+      "title": "CommentLike",
+      "description": "Unique per-user like marker on a comment.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "Directional follow relationship between two users.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "followingId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "followingId", "createdAt"]
+    },
+    "SoundRecord": {
+      "title": "SoundRecord",
+      "description": "Discoverable audio track attribution document.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "creatorUsername": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "useCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "creatorId", "creatorUsername", "useCount", "createdAt"]
+    },
+    "LiveStream": {
+      "title": "LiveStream",
+      "description": "Real-time LIVE stream session with viewer counter and gift ledger.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "hostUsername": { "type": "string" },
+        "hostDisplayName": { "type": "string" },
+        "hostAvatarUrl": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "status": { "type": "string", "enum": ["live", "ended"] },
+        "provider": { "type": "string", "enum": ["livekit_hook", "agora_hook", "mux_live_hook"] },
+        "playbackUrl": { "type": "string" },
+        "viewerCount": { "type": "integer" },
+        "totalCoinsReceived": { "type": "integer" },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "hostUsername", "hostDisplayName", "title", "category", "status", "provider", "viewerCount", "totalCoinsReceived", "startedAt", "updatedAt"]
+    },
+    "LiveChatMessage": {
+      "title": "LiveChatMessage",
+      "description": "Live stream chat message or virtual gift event.",
+      "type": "object",
+      "properties": {
+        "streamId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "senderDisplayName": { "type": "string" },
+        "text": { "type": "string" },
+        "giftName": { "type": "string" },
+        "giftCoins": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["streamId", "senderId", "senderUsername", "senderDisplayName", "text", "createdAt"]
+    },
+    "WalletSummary": {
+      "title": "WalletSummary",
+      "description": "User virtual gifting coin wallet summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "coinsBalance": { "type": "integer" },
+        "totalCoinsSpent": { "type": "integer" },
+        "totalCoinsEarned": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "coinsBalance", "totalCoinsSpent", "totalCoinsEarned", "createdAt", "updatedAt"]
+    },
+    "PromoteCampaign": {
+      "title": "PromoteCampaign",
+      "description": "₹0 Free Promote campaign created by any signed-in user to boost a public post.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerUsername": { "type": "string" },
+        "videoId": { "type": "string" },
+        "videoCaption": { "type": "string" },
+        "goal": { "type": "string", "enum": ["more_views", "more_followers", "profile_visits"] },
+        "audienceRegion": { "type": "string", "enum": ["india", "global"] },
+        "durationDays": { "type": "integer" },
+        "budgetInr": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "paused", "ended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerUsername", "videoId", "goal", "audienceRegion", "durationDays", "budgetInr", "status", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct message thread restricted to two participants.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array" },
+        "participantNames": { "type": "object" },
+        "participantAvatars": { "type": "object" },
+        "lastMessageText": { "type": "string" },
+        "lastSenderId": { "type": "string" },
+        "unreadBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantIds", "participantNames", "lastMessageText", "lastSenderId", "unreadBy", "createdAt", "updatedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Message within a two-participant conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "text": { "type": "string" },
+        "sharedVideoId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "senderId", "participantIds", "text", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Activity notification backed by real engagement events.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorUsername": { "type": "string" },
+        "actorDisplayName": { "type": "string" },
+        "actorAvatarUrl": { "type": "string" },
+        "type": { "type": "string", "enum": ["like", "comment", "reply", "follow", "message", "gift"] },
+        "videoId": { "type": "string" },
+        "previewText": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "actorId", "actorUsername", "actorDisplayName", "type", "read", "createdAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "User block entry scoped to owner.",
+      "type": "object",
+      "properties": {
+        "blockedUid": { "type": "string" },
+        "blockedUsername": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockedUid", "blockedUsername", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "User-submitted safety/content report awaiting moderation review.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["video", "user", "comment", "live_stream"] },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["submitted"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/public_profiles/{userId}": { "schema": { "$ref": "#/entities/PublicProfile" }, "description": "Public creator & business profiles." },
+    "/usernames/{username}": { "schema": { "$ref": "#/entities/UsernameReservation" }, "description": "Unique username handles." },
+    "/users/{userId}": { "schema": { "$ref": "#/entities/PrivateUserAccount" }, "description": "Owner-only user settings, payout hooks, and email." },
+    "/users/{userId}/creator_videos/{videoId}": { "schema": { "$ref": "#/entities/VideoRecord" }, "description": "Creator's full post library across all privacy settings." },
+    "/users/{userId}/following_feed/{videoId}": { "schema": { "$ref": "#/entities/VideoRecord" }, "description": "Followers-only posts delivered to approved followers." },
+    "/users/{userId}/saved_videos/{videoId}": { "schema": { "$ref": "#/entities/SavedVideo" }, "description": "User's bookmarked posts." },
+    "/users/{userId}/liked_videos/{videoId}": { "schema": { "$ref": "#/entities/SavedVideo" }, "description": "User's liked posts index for Liked profile tab." },
+    "/users/{userId}/collections/{collectionId}": { "schema": { "$ref": "#/entities/SavedCollection" }, "description": "Named bookmark folders." },
+    "/users/{userId}/collections/{collectionId}/items/{videoId}": { "schema": { "$ref": "#/entities/SavedVideo" }, "description": "Items inside a saved collection." },
+    "/users/{userId}/wallet/{walletDocId}": { "schema": { "$ref": "#/entities/WalletSummary" }, "description": "Virtual coin wallet." },
+    "/users/{userId}/notifications/{notificationId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "User's real activity notifications." },
+    "/users/{userId}/blocks/{blockedUid}": { "schema": { "$ref": "#/entities/BlockedUser" }, "description": "Blocked user list." },
+    "/videos/{videoId}": { "schema": { "$ref": "#/entities/VideoRecord" }, "description": "Publicly discoverable videos and photo carousels." },
+    "/videos/{videoId}/likes/{likerId}": { "schema": { "$ref": "#/entities/VideoInteraction" }, "description": "Per-user likes." },
+    "/videos/{videoId}/views/{viewerId}": { "schema": { "$ref": "#/entities/VideoInteraction" }, "description": "Per-user deduplicated views." },
+    "/videos/{videoId}/comments/{commentId}": { "schema": { "$ref": "#/entities/Comment" }, "description": "Comments, replies, and pinned state." },
+    "/videos/{videoId}/comments/{commentId}/likes/{likerId}": { "schema": { "$ref": "#/entities/CommentLike" }, "description": "Per-user comment likes." },
+    "/sounds/{soundId}": { "schema": { "$ref": "#/entities/SoundRecord" }, "description": "Discoverable sound attributions." },
+    "/live_streams/{streamId}": { "schema": { "$ref": "#/entities/LiveStream" }, "description": "Live streams with viewer counter and virtual gift totals." },
+    "/live_streams/{streamId}/chat/{messageId}": { "schema": { "$ref": "#/entities/LiveChatMessage" }, "description": "Live chat and virtual gift events." },
+    "/promote_campaigns/{campaignId}": { "schema": { "$ref": "#/entities/PromoteCampaign" }, "description": "Free ₹0 Promote campaigns." },
+    "/follows/{followId}": { "schema": { "$ref": "#/entities/Follow" }, "description": "Directional follow edges." },
+    "/conversations/{conversationId}": { "schema": { "$ref": "#/entities/Conversation" }, "description": "1:1 direct message conversations." },
+    "/conversations/{conversationId}/messages/{messageId}": { "schema": { "$ref": "#/entities/DirectMessage" }, "description": "Messages inside a 1:1 conversation." },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/ModerationReport" }, "description": "Submitted abuse/safety reports." }
+  }
+}
