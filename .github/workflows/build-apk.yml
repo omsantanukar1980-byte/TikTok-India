@@ -20,10 +20,13 @@ jobs:
           java-version: '21'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
-      - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
+      - name: Verify required files & SDK licenses
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls -la gradle/wrapper/gradle-wrapper.jar app/google-services.json || true
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
 
       - name: Restore debug keystore
         run: |
@@ -45,7 +48,7 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
